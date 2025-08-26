@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Ambientes</h2>
+<a href="{% url 'ambiente_create' %}" class="btn btn-success mb-2">Novo Ambiente</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Localização</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ambiente in ambientes %}
+        <tr>
+            <td>{{ ambiente.nome }}</td>
+            <td>{{ ambiente.localizacao }}</td>
+            <td>
+                <a href="{% url 'ambiente_update' ambiente.pk %}" class="btn btn-primary btn-sm">Editar</a>
+                <form method="post" action="{% url 'ambiente_delete' ambiente.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

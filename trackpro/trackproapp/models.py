@@ -1,3 +1,4 @@
+from datetime import datetime
 from django.db import models
 
 
@@ -49,7 +50,7 @@ class ItemConferencia(models.Model):
 class Movimentacao(models.Model):
     patrimonio = models.ForeignKey(Patrimonio, on_delete=models.CASCADE, related_name="movimentacoes")
     destino = models.ForeignKey(Ambiente, on_delete=models.CASCADE, related_name="movimentacoes_destino")
-    data = models.DateField()
+    data_hora = models.DateTimeField(default=datetime.now)
     observacao = models.TextField(blank=True, null=True)
 
     def __str__(self):

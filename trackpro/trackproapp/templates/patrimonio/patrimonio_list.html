@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Patrimônios</h2>
+<a href="{% url 'patrimonio_create' %}" class="btn btn-success mb-2">Novo Patrimônio</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Número</th>
+            <th>Descrição</th>
+            <th>Estado</th>
+            <th>Ambiente Atual</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for patrimonio in patrimonios %}
+        <tr>
+            <td>{{ patrimonio.numero_patrimonio }}</td>
+            <td>{{ patrimonio.descricao }}</td>
+            <td>{{ patrimonio.estado }}</td>
+            <td>
+                {% if patrimonio.movimentacoes.last %}
+                    {{ patrimonio.movimentacoes.last.destino.nome }}
+                {% else %}
+                    {{ patrimonio.ambiente.nome }}
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'patrimonio_update' patrimonio.pk %}" class="btn btn-primary btn-sm">Editar</a>
+                <form method="post" action="{% url 'patrimonio_delete' patrimonio.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

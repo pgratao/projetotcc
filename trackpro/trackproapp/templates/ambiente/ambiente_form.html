@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Editar Ambiente{% else %}Novo Ambiente{% endif %}{% endblock %}
+
+{% block content %}
+<h2>{% if form.instance.pk %}Editar Ambiente{% else %}Novo Ambiente{% endif %}</h2>
+<form method="post" class="form-group">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>
+<a href="{% url 'ambiente_list' %}" class="btn btn-secondary mt-3">Voltar para a lista</a>
+{% endblock %}
